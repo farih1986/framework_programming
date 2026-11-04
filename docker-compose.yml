@@ -5,9 +5,9 @@ services:
     container_name: harkat_postgre
     restart: always
     environment:
-      POSTGRES_USER: root
-      POSTGRES_PASSWORD: rahasia
-      POSTGRES_DATABASE: database_name
+      POSTGRES_USER: dbfarih
+      POSTGRES_PASSWORD: farih86
+      POSTGRES_DATABASE: farihDB
       ports:
         #format portDikomputer:postcontainer
         - "5432:5432"

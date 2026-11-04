@@ -1,22 +1,21 @@
-import { IsEmail, IsNotEmpty, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsEmail, IsNotEmpty, MaxLength, MinLength } from "class-validator";
 
 export class RegisterDto {
-    @IsString({ message: 'Nama harus berupa teks' })
-    @IsNotEmpty({ message: 'Nama wajib diisi' })
-    @MinLength(2, { message: 'Nama minimal 2 karakter' })
-    @MaxLength(100, { message: 'Nama maksimal 100 karakter' })
-    readonly name: string;
+    @IsNotEmpty({message: "Username tidak boleh kosong"})
+    @MaxLength(30, {message: "Username maksimal 30 karakter"})
+    readonly username: string;
 
-    @IsEmail({}, { message: 'Email harus valid' })
-    @IsNotEmpty({ message: 'Email wajib diisi' })
+    @IsNotEmpty({message: "Email tidak boleh kosong"})
+    @IsEmail({}, {message: "Email tidak valid"})
     readonly email: string;
 
-    @IsString({ message: 'Password harus berupa teks' })
-    @IsNotEmpty({ message: 'Password wajib diisi' })
-    @MinLength(8, { message: 'Password minimal 8 karakter' })
+    @IsNotEmpty({message: "Password tidak boleh kosong"})
+    @MinLength(3, {message: "Password minimal 3 karakter"})
+    @MaxLength(16, {message: "Password maksimal 16 karakter"})
     readonly password: string;
 
-    @IsString({ message: 'Gender harus berupa teks' })
-    @IsNotEmpty({ message: 'Gender wajib diisi' })
-    readonly gender: string;
+    @IsNotEmpty({message: "Konfirmasi password tidak boleh kosong"})
+    @MinLength(3, {message: "Konfirmasi password minimal 3 karakter"})
+    @MaxLength(16, {message: "Konfirmasi password maksimal 16 karakter"})
+    readonly confirmPassword: string;
 }

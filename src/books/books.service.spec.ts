@@ -1,24 +1,13 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { getRepositoryToken } from '@nestjs/typeorm';
-import { Book } from './entities/book-entity.js';
 import { BooksService } from './books.service.js';
+
 
 describe('BooksService', () => {
   let service: BooksService;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        BooksService,
-        {
-          provide: getRepositoryToken(Book),
-          useValue: {
-            create: vi.fn(),
-            find: vi.fn(),
-            save: vi.fn(),
-          },
-        },
-      ],
+      providers: [BooksService],
     }).compile();
 
     service = module.get<BooksService>(BooksService);

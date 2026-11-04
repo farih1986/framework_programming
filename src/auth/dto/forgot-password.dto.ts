@@ -1,3 +1,3 @@
-export class ForgotPasswordDto {
+export class ForgetPasswordDto {
     readonly email: string;
 }

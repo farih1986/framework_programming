@@ -1,11 +1,11 @@
-import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
+import { IsNotEmpty, MaxLength, MinLength } from "class-validator";
 
-export class LoginDto {
-    @IsEmail({}, { message: 'Email harus valid' })
-    @IsNotEmpty({ message: 'Email wajib diisi' })
+export class LoginDto{
+    @IsNotEmpty({message: "Email tidak boleh kosong"})
     readonly email: string;
-
-    @IsString({ message: 'Password harus berupa teks' })
-    @IsNotEmpty({ message: 'Password wajib diisi' })
+    
+    @IsNotEmpty({message: "Password tidak boleh kosong"})
+    @MinLength(3, {message: "Password minimal 3 karakter"})
+    @MaxLength(16, {message: "Password maksimal 16 karakter"})
     readonly password: string;
 }
