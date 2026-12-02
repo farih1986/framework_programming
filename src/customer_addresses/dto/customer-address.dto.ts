@@ -24,3 +24,4 @@ export class CreateCustomerAddressDto {
     @MaxLength(10, { message: "Kode pos maksimal 10 karakter" })
     readonly postalCode: string;
 }
+

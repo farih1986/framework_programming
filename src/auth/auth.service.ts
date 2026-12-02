@@ -2,19 +2,19 @@ import { Injectable } from '@nestjs/common';
 import { RegisterDto } from './dto/register.dto.js';
 import { User } from './entities/user-entity.js';
 import { LoginDto } from './dto/login.dto.js';
-import { ForgetPasswordDto } from './dto/forgot-password.dto.js';
-import { PasswordRecoveryDto } from './dto/password-recovery.dto.js';
+import { ForgetPasswordDto } from './dto/forget-password.dto.js';
+import { PasswordRecoveryDto } from './dto/password-recory.dto.js';
 
 @Injectable()
 export class AuthService {
 
     register(registerDto: RegisterDto): User {
-        const newUser = new User() as User & { username: string };
+       const newUser = new User();
         newUser.username = registerDto.username;
         newUser.email = registerDto.email;
         newUser.password = registerDto.password;
-
-        return newUser as User;
+        
+        return newUser;
     }
 
     login(loginDto: LoginDto): User{

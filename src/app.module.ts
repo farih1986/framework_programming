@@ -7,8 +7,6 @@ import { LogMiddlewareMiddleware } from './middleware/log-middleware/log-middlew
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import Joi from 'joi';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { UsersController } from './users/users.controller.js';
-import { UsersService } from './users/users.service.js';
 import { AuthorModule } from './author/author.module.js';
 import { UsersModule } from './users/users.module.js';
 import { CategoriesModule } from './categories/categories.module.js';
@@ -42,14 +40,13 @@ import { BookAuthorsModule } from './book_authors/book_authors.module.js';
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
         type: 'postgres' as const,
-        hoBst: configService.getOrThrow<string>('DB_HOST'),
+        host: configService.getOrThrow<string>('DB_HOST'),
         port: configService.get<number>('DB_PORT'),
         username: configService.getOrThrow<string>('DB_USERNAME'),
         password: configService.getOrThrow<string>('DB_PASSWORD'),
         database: configService.getOrThrow<string>('DB_DATABASE'),
         autoLoadEntities: true,
-
-        synchronize: configService.get<string>('NODE_ENV') === 'development'
+        synchronize: configService.get<string>('NODE_ENV') === 'development',
       }),
     }),
     AuthorModule,
@@ -63,8 +60,8 @@ import { BookAuthorsModule } from './book_authors/book_authors.module.js';
     ShipmentsModule,
     BookAuthorsModule,
   ],
-  controllers: [AppController, UsersController],
-  providers: [AppService, UsersService],
+  controllers: [AppController],
+  providers: [AppService],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {

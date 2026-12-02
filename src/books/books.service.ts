@@ -75,7 +75,7 @@ export class BooksService {
   async remove(id: string): Promise<{ message: string }> {
     const book = await this.findById(id);
 
-    await this.bookRepository.remove(book);
+    await this.bookRepository.softRemove(book);
 
     return { message: `Buku dengan ID ${id} berhasil dihapus` };
   }

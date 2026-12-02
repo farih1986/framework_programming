@@ -1,7 +1,7 @@
 import {Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn} from 'typeorm';
 import { decimalTransformer } from '../../config/decimal.transformers.js';
 import { Book } from '../../books/entities/book-entity.js';
-import { Order } from '../../orders/entities/orders-entity.js';
+import { Order } from '../../orders/entities/oders-entity.js';
 import type { Relation } from "typeorm";
 
 @Entity({ name: 'order_items' })

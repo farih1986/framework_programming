@@ -2,8 +2,8 @@ import { Body, Controller, Patch, Post } from '@nestjs/common';
 import { RegisterDto } from './dto/register.dto.js';
 import { AuthService } from './auth.service.js';
 import { LoginDto } from './dto/login.dto.js';
-import { ForgetPasswordDto } from './dto/forgot-password.dto.js';
-import { PasswordRecoveryDto } from './dto/password-recovery.dto.js';
+import { ForgetPasswordDto } from './dto/forget-password.dto.js';
+import { PasswordRecoveryDto } from './dto/password-recory.dto.js';
 
 @Controller('auth')
 export class AuthController {
@@ -18,7 +18,7 @@ export class AuthController {
         return this.authService.login(loginDto);
     }
 
-    @Post('forgot-password')
+    @Post('ForgetPassword')
     forgetPassword(@Body() forgetPasswordDto: ForgetPasswordDto) {
         return this.authService.forgetPassword(forgetPasswordDto);
     }

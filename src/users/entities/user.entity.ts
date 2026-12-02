@@ -1,6 +1,6 @@
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { CustomerAddress } from "../../customer_addresses/entities/customer-address.entity.js";
-import { Order } from "../../orders/entities/orders-entity.js";
+import { Order } from "../../orders/entities/oders-entity.js";
 
 @Entity({name:'users'})
 export class Users{

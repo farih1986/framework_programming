@@ -1,5 +1,5 @@
 import { Type } from "class-transformer";
-import {IsDate, IsEnum, IsNotEmpty, IsNumber, IsOptional, IsUUID, MaxLength, Min} from "class-validator";
+import { IsDate, IsEnum, IsNotEmpty, IsNumber, IsOptional, IsUUID, MaxLength, Min } from "class-validator";
 import { PaymentStatus } from '../../config/enum.js';
 
 export class CreatePaymentDto {
@@ -11,10 +11,10 @@ export class CreatePaymentDto {
     @MaxLength(50, { message: "Metode pembayaran maksimal 50 karakter" })
     readonly paymentMethod: string;
 
-    @IsNotEmpty({ message: "Jumlah pembayaran tidak boleh kosong" })
+    @IsOptional()
     @IsNumber({ maxDecimalPlaces: 2 }, { message: "Jumlah pembayaran harus berupa angka dengan maksimal 2 desimal" })
     @Min(0, { message: "Jumlah pembayaran tidak boleh negatif" })
-    readonly amount: number;
+    readonly amount?: number;
 
     @IsOptional()
     @IsEnum(PaymentStatus, { message: "Status pembayaran tidak valid" })
@@ -23,5 +23,5 @@ export class CreatePaymentDto {
     @IsOptional()
     @Type(() => Date)
     @IsDate({ message: "Waktu pembayaran harus berupa tanggal yang valid" })
-    readonly paidAt?: Date;
+    readonly paidAt?: Date | null;
 }

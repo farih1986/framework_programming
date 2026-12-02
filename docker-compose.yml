@@ -1,18 +1,16 @@
 services:
-  #konfigurasi untuk container database
   postgres-db:
     image: postgres:16-alpine
-    container_name: harkat_postgre
+    container_name: harkat_postgres
     restart: always
     environment:
-      POSTGRES_USER: dbfarih
-      POSTGRES_PASSWORD: farih86
-      POSTGRES_DATABASE: farihDB
-      ports:
-        #format portDikomputer:postcontainer
-        - "5432:5432"
-      volumes:
-        #menyimpan database ke hdd
-        - postgre_data_volume:/var/lib/postgresql/data
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: library
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_volume:/var/lib/postgresql/data
+
 volumes:
-  postgre_data_volume
+  postgres_data_volume:
